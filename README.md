@@ -49,6 +49,56 @@ The application follows a frontend-backend architecture integrated with a RAG pi
 4. **LLM Processing:** The retrieved context is used by the language model to generate a response.
 5. **Response Delivery:** The generated response is returned to the Streamlit interface.
 
+
+## 🏗️ System Architecture
+
+The application follows a frontend-backend architecture integrated with a RAG-based AI agent workflow.
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    U[User] --> UI[Streamlit Frontend]
+
+    UI -->|HTTP Requests| API[FastAPI Backend]
+
+    API --> MEM[Chat Memory]
+    API --> WF[LangGraph Workflow]
+
+    WF --> AG[Legal AI Agent]
+    AG --> LLM[Groq LLM]
+
+    AG -->|Tool Call| TOOL[Legal Retrieval Tool]
+    TOOL --> RAG[RAG Service]
+
+    RAG --> FAISS[(FAISS Vector Database)]
+    FAISS -->|Retrieved Documents| AG
+
+    AG -->|Final Answer| API
+    API --> UI
+    UI --> U
+
+    PDF[Legal PDF Documents] --> LOAD[PyPDFLoader]
+    LOAD --> SPLIT[Text Splitting]
+    SPLIT --> EMB[Gemini Embeddings]
+    EMB --> FAISS
+```
+
+### Query Processing
+
+1. The user submits a legal query through Streamlit.
+2. Streamlit forwards the query to the FastAPI backend.
+3. FastAPI incorporates relevant conversation history.
+4. LangGraph invokes the legal AI agent.
+5. The agent can call the legal document retrieval tool.
+6. The RAG service retrieves relevant chunks from FAISS.
+7. The retrieved context is provided to the agent for response generation.
+8. The final response is returned to the Streamlit interface.
+
+### Document Ingestion
+
+Uploaded legal PDFs are processed using PyPDFLoader and RecursiveCharacterTextSplitter. Gemini embeddings are generated and stored in the FAISS vector database for subsequent retrieval.
+
 ## 📁 Project Structure
 
 ```text
