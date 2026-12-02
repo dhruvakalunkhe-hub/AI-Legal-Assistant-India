@@ -1,9 +1,38 @@
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python cache files
 __pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
 env/
+venv/
+.venv/
 myenv/
+
+# Vector databases and generated data
 legal_faiss_db/
-*.sqlite3
 *.faiss
 *.pkl
+
+# Database files
+*.sqlite3
+*.db
+
+# Logs
+*.log
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
 
