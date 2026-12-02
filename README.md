@@ -1,87 +1,180 @@
-# AI Legal Assistant for Indian Laws
+# ⚖️ AI Legal Assistant for Indian Laws
 
-A Retrieval-Augmented Generation (RAG) system designed to answer queries on Indian Constitutional Law, the IT Act, and the updated Criminal laws (BNS, BNSS, BSA). Built with LangChain, LangGraph, and a local FAISS vector database to ensure accurate, hallucination-free legal responses.
+An AI-powered legal information assistant that uses **Retrieval-Augmented Generation (RAG)** to answer questions related to Indian laws and legal provisions.
 
-## Prerequisites
+The system combines Large Language Models (LLMs), document retrieval and conversational AI to provide context-grounded responses based on a collection of Indian legal documents.
 
-* **Python 3.11 or newer** (Virtual environment like `myenv` recommended).
-* **API Keys**: 
-  * **Groq API Key** (for fast reasoning via Llama 3 models).
-  * **Google Gemini API Key** (for generating document embeddings).
+## 🚀 Project Overview
 
-## Backend Setup
+Understanding legal documents and finding relevant legal provisions can be challenging. This project aims to make Indian legal information more accessible through an interactive AI-powered application.
 
-1. **Activate your virtual environment:**
-   * Windows: `myenv\Scripts\activate`.
-   * Mac/Linux: `source myenv/bin/activate`.
-2. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-3. Configure Environment Variables:
-    Create a .env file in the root directory and add your keys. Ensure .env is listed in your .gitignore
-    ```GROQ_API_KEY=your_groq_api_key_here```
-    ```GEMINI_API_KEY=your_gemini_api_key_here```
-4. Start the FastAPI Backend:
-    ```uvicorn App.main:app --reload```
+Users can ask legal questions through a Streamlit interface and receive responses generated using relevant information retrieved from the legal knowledge base.
 
-## Frontend Setup
+## ✨ Key Features
 
-1. Open a second terminal window and activate your virtual environment.
+- **AI-powered Legal Q&A:** Ask questions about Indian laws using natural language.
+- **RAG-based Retrieval:** Retrieve relevant information from the legal document collection before generating responses.
+- **Multiple Legal Documents:** Supports a knowledge base covering:
+  - Constitution of India
+  - Information Technology Act (IT Act)
+  - Bharatiya Nyaya Sanhita (BNS)
+  - Bharatiya Nagarik Suraksha Sanhita (BNSS)
+  - Bharatiya Sakshya Adhiniyam (BSA)
+- **Conversational Interface:** Interact through a Streamlit-based chat interface.
+- **Chat Memory:** Maintain conversational context.
+- **Document Upload:** Supports document upload through the application.
+- **PDF Export:** Generate downloadable PDF reports of conversations.
 
-2. Launch the Streamlit App:
-    ```streamlit run app.py
-    The UI will open at `http://localhost:8501`.
+## 🛠️ Technology Stack
 
-## Running Tests
-1. Build/Test Vector Database: Ingests PDFs from the /data  folder into FAISS
-    ```python App/services/rag_service.py```
-2. Test Agent Connection: Verifies LLM API connections and system prompt
-    ```python App/agents/legal_agent.py```
-3. Test LangGraph Workflow: Validates routing between the agent and RAG tools
-    ```python App/workflows/legal_workflow.py```
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Frontend | Streamlit |
+| Backend | FastAPI |
+| AI Framework | LangChain |
+| Workflow Orchestration | LangGraph |
+| Vector Database | FAISS |
+| LLM Provider | Groq (Llama 3 models) |
+| Embeddings | Google Gemini |
+| PDF Generation | FPDF |
 
-## Useful Commands
-1. Restart FastAPI after code changes during development: `uvicorn main:app --reload`
-2. Clear Chat Memory: Click "Clear Chat History" in the Streamlit sidebar.
-3. Git Version Control:
-    ```git add .
-    git commit -m "Update project files"
-    git push origin main
-    git pull origin main 
-    ```
-4. Export dependencies: 
-    ```pip freeze > requirements.txt```
+## 🏗️ System Architecture
 
-## Project Structure
-```
-AI Legal Assistant for Indian Laws/
+The application follows a frontend-backend architecture integrated with a RAG pipeline.
+
+1. **User Interface:** Users submit legal queries through the Streamlit application.
+2. **Backend Processing:** FastAPI receives requests and manages the application workflow.
+3. **Document Retrieval:** Relevant information is retrieved from the FAISS vector database.
+4. **LLM Processing:** The retrieved context is used by the language model to generate a response.
+5. **Response Delivery:** The generated response is returned to the Streamlit interface.
+
+## 📁 Project Structure
+
+```text
+AI-Legal-Assistant-India/
+│
 ├── App/
-│   ├── __pycache__/
 │   ├── agents/
-│   │   ├── __pycache__/
-│   │   └── legal_agent.py
 │   ├── prompts/
-│   │   ├── __pycache__/
-│   │   └── legal_prompt.py
 │   ├── services/
-│   │   ├── __pycache__/
-│   │   ├── chat_memory.py
-│   │   └── rag_service.py
 │   ├── workflows/
-│   │   ├── __pycache__/
-│   │   └── legal_workflow.py
 │   └── main.py
+│
 ├── data/
 │   ├── bns.pdf
 │   ├── bnss.pdf
 │   ├── bsa.pdf
 │   ├── constitution_of_India.pdf
 │   └── it_act.pdf
-├── env/
-├── legal_faiss_db/
-├── .env
-├── .gitignore
+│
+├── fonts/
+│
 ├── app.py
-├── README.md
-└── requirements.txt
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Python 3.11 or newer
+- Git
+- Groq API key
+- Google Gemini API key
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/dhruvakalunkhe-hub/AI-Legal-Assistant-India.git
+
+cd AI-Legal-Assistant-India
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv myenv
+```
+
+Activate it:
+
+**Windows:**
+```bash
+myenv\Scripts\activate
+```
+
+**Linux / macOS:**
+```bash
+source myenv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root and configure the required API credentials:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Never upload API keys or the `.env` file to GitHub.
+
+### 5. Start the FastAPI backend
+
+Open a terminal in the project root and execute:
+
+```bash
+uvicorn App.main:app --reload
+```
+
+### 6. Start the Streamlit frontend
+
+Open a second terminal, activate the same virtual environment and execute:
+
+```bash
+streamlit run app.py
+```
+
+The application should open in your browser at:
+
+```text
+http://localhost:8501
+```
+
+The frontend communicates with the backend running locally on port 8000.
+
+## 🔐 Security and Disclaimer
+
+- API credentials should be stored securely in environment variables.
+- AI-generated responses may contain inaccuracies or incomplete information.
+- Always verify important legal information against official legal sources.
+- This application is intended for educational and informational purposes only. It does not provide professional legal advice or replace consultation with a qualified lawyer.
+
+## 🔮 Future Improvements
+
+- Integration of additional Indian legal resources.
+- Improved retrieval accuracy and document processing.
+- Multilingual legal query support.
+- Enhanced legal document search and summarization.
+- Deployment as an accessible web application.
+
+## 👥 Original Project and Attribution
+
+This repository is a fork of the original project:
+
+[Dhanashree7777/AI-Legal-Assistant-India](https://github.com/Dhanashree7777/AI-Legal-Assistant-India)
+
+The project originated as a collaborative college project. Please refer to the original repository for its development history and contributors.
+
+---
+
+**Note:** This is an academic project and is not a substitute for professional legal consultation.
